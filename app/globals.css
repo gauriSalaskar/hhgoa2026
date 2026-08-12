@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@import "@fontsource/fredoka/500.css";
+@import "@fontsource/fredoka/600.css";
+@import "@fontsource/fredoka/700.css";
+@import "@fontsource/space-grotesk/400.css";
+@import "@fontsource/space-grotesk/500.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/space-mono/400.css";
+@import "@fontsource/space-mono/700.css";
+
+:root {
+  /* HH Goa 2026 design tokens — deep tropical green world with
+     sun-yellow / hot-pink / cream accents and a small orange spark. */
+  --goa-green-950: #073b2c;
+  --goa-green-800: #0e5c43;
+  --goa-green-600: #158a5f;
+  --goa-yellow: #ffd23f;
+  --goa-pink: #ff2e7e;
+  --goa-cream: #fff3df;
+  --goa-orange: #ff7a29;
+  --goa-ink: #0b1f16;
+  --goa-white: #fffdf8;
+
+  --background: var(--goa-cream);
+  --foreground: var(--goa-ink);
+}
+
+@theme inline {
+  --color-goa-green-950: var(--goa-green-950);
+  --color-goa-green-800: var(--goa-green-800);
+  --color-goa-green-600: var(--goa-green-600);
+  --color-goa-yellow: var(--goa-yellow);
+  --color-goa-pink: var(--goa-pink);
+  --color-goa-cream: var(--goa-cream);
+  --color-goa-orange: var(--goa-orange);
+  --color-goa-ink: var(--goa-ink);
+  --color-goa-white: var(--goa-white);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-body: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Hand-drawn / ink-outline utility — used sparingly as the page's signature */
+.ink-outline {
+  -webkit-text-stroke: 1.5px var(--goa-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::selection {
+  background: var(--goa-pink);
+  color: var(--goa-white);
+}
